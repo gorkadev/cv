@@ -6,7 +6,8 @@ A single-page A4 résumé, data-driven and built to survive ATS parsing: one
 column, no images, no layout tables, and every word selectable text in the
 exported PDF.
 
-The résumé content is written in Spanish; the project around it is not.
+Available in Spanish and English, in a light and a dark theme, readable on a
+phone, and downloadable from the page itself.
 
 ## Usage
 
@@ -14,12 +15,31 @@ The résumé content is written in Spanish; the project around it is not.
 pnpm install
 cp .env.example .env.local   # then set your real phone number
 pnpm dev          # live editing at http://localhost:5173
-pnpm pdf          # writes out/CV_Gorka_Erdozain.pdf
-pnpm check:print  # asserts nothing is invisible when printed
+pnpm pdf          # writes one PDF per language into out/
+pnpm check:print  # asserts the print output survives the dark theme
 ```
 
-`pnpm pdf` exits with code 1 when the content overflows a single page, so it
+`pnpm pdf` exits with code 1 when either language overflows a single page, so it
 works as-is in a git hook or in CI.
+
+## Languages, theme and download
+
+`?lang=es` and `?lang=en` select the language, so a shared link opens in the
+language it was shared in. Without the parameter the choice falls back to a
+previous one, then to the browser's own preference.
+
+The download button calls `window.print()` rather than serving a pre-built PDF.
+Shipping a file would mean two artefacts — one per language — that drift out of
+sync with the page the moment the content changes. Printing renders whatever is
+on screen through the print stylesheet, so it is always current, always A4, and
+works on a phone: iOS offers *Share → Save to Files*, Android *Print → Save as
+PDF*.
+
+The dark theme is screen-only. Print forces the light palette back, hides the
+toolbar and restores A4 geometry regardless of the screen it was triggered from
+— `pnpm check:print` asserts exactly that, with the dark theme forced on and a
+phone-sized viewport, because that is the combination most likely to leak into a
+PDF unnoticed.
 
 The phone number is the only contact detail kept out of the repository, since it
 is the only one that is not already public elsewhere. It is read from
@@ -45,16 +65,20 @@ landing page instead.
 
 | Path | What it is |
 |------|------------|
-| `src/data/cv.es.ts` | **The content.** The only file you touch to update the résumé |
-| `src/types.ts` | Shape of the data, shared across languages |
-| `src/components/CV.tsx` | The template. Type scale and spacing in millimetres |
-| `src/styles.css` | Monochrome palette and A4 print rules |
+| `src/data/cv.es.ts` · `cv.en.ts` | **The content.** The only files you touch to update the résumé |
+| `src/types.ts` | Shape of the data, shared by both languages |
+| `src/App.tsx` | Language and theme state |
+| `src/components/CV.tsx` | The document itself |
+| `src/components/Toolbar.tsx` | Page chrome. Marked `no-print`, so it never reaches the PDF |
+| `src/styles.css` | **All sizes and colours.** Four sets of the same tokens: light, dark, phone, print |
 | `scripts/pdf.mjs` | Renders through headless Chrome and measures the page fit |
 | `scripts/print-check.mjs` | Asserts no animation leaves content hidden in the PDF |
 | `scripts/with-preview.mjs` | Wraps the two above in a preview server |
 
-For an English résumé, add `src/data/cv.en.ts` using the same `CvData` type and
-switch the import in `src/main.tsx`. The template is not duplicated.
+Nothing in `CV.tsx` carries a hardcoded size. Every font size and every margin
+reads a custom property, which is what lets one piece of markup serve as an A4
+sheet, as a phone-sized document and as a print job without a second template.
+Adding a third language means adding a data file and one entry in `App.tsx`.
 
 ## Motion
 
