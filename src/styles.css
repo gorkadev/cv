@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+/* Cross-document view transitions: the landing, /cv and /devdeck are separate
+ * documents, so navigating between them is a real page load. This only lets the
+ * browser cross-fade instead of flashing. Unsupported browsers ignore it. */
+@view-transition {
+  navigation: auto;
+}
+
+
 /*
  * Monochrome palette, shadcn "neutral" scale.
  * Everything is greyscale on purpose: it survives black-and-white printing
