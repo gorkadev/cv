@@ -2,10 +2,14 @@ import type { CvData } from '../types';
 
 /**
  * The phone number is the one piece of contact data that is not already public
- * elsewhere, so it stays out of the repository. Set `VITE_CV_PHONE` in a local
- * `.env.local` before running `pnpm pdf` to get the real thing.
+ * elsewhere, so it stays out of the repository and out of the public web build.
+ *
+ * Set `VITE_CV_PHONE` in a local `.env.local` before running `pnpm pdf`: the PDF
+ * you send to a person carries it. CI has no such file, so the page published at
+ * /cv drops the line entirely — a phone number on a public page is a phone
+ * number in a scraper's database.
  */
-const PHONE = import.meta.env.VITE_CV_PHONE ?? '000 000 000';
+const PHONE = import.meta.env.VITE_CV_PHONE;
 
 export const cvEs: CvData = {
   header: {
@@ -13,7 +17,7 @@ export const cvEs: CvData = {
     title: 'Desarrollador Frontend · React · TypeScript · Tooling de IA',
     location: 'Pamplona, España',
     contacts: [
-      { label: PHONE },
+      ...(PHONE ? [{ label: PHONE }] : []),
       { label: 'hi@gorkadev.com', href: 'mailto:hi@gorkadev.com' },
       { label: 'linkedin.com/in/gorkadev', href: 'https://www.linkedin.com/in/gorkadev/' },
       { label: 'github.com/gorkadev', href: 'https://github.com/gorkadev' },
