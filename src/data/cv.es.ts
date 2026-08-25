@@ -15,10 +15,9 @@ export const cvEs: CvData = {
 
   summary:
     'Desarrollador frontend con más de 3 años en un SaaS de gestión deportiva usado a diario por más de 700 centros ' +
-    'en más de 20 países. Especializado en React y TypeScript, con foco en sistemas de componentes: he creado desde ' +
-    'cero la nueva generación de la librería interna sobre Radix UI y Base UI. Construyo además el tooling de IA que ' +
-    'usa mi equipo —servidores MCP, skills y workflows agénticos— y lidero la formación interna sobre programación ' +
-    'asistida por IA.',
+    'en más de 20 países. Especializado en React, TypeScript y sistemas de componentes: he creado desde cero 76 de ' +
+    'los 131 de la librería interna. Construyo además el tooling de IA que usa mi equipo —servidores MCP, skills y ' +
+    'metodología agéntica— y lidero la formación interna.',
 
   sections: {
     experience: 'Experiencia profesional',
@@ -41,38 +40,43 @@ export const cvEs: CvData = {
         {
           label: 'Arquitectura y sistema de diseño',
           items: [
-            'Creación desde cero de los 10 componentes de nueva generación de la librería interna (tabla, selector, ' +
-              'datepicker, tabs, formularios) sobre Radix UI y Base UI, con APIs de compound components, tipado ' +
-              'estricto y accesibilidad de serie. Autor principal de 83 de los 122 componentes y segundo ' +
-              'contribuidor del repositorio.',
-            'Diseño y desarrollo del componente de tabla de datos de nueva generación (6.200 líneas, 40 archivos): ' +
-              'filtrado, ordenación, paginación, internacionalización y persistencia de estado. Hoy es la base de ' +
-              'las vistas de listado del panel de administración.',
-            'Migración del sistema de estilos de Tailwind a SCSS mediante una tabla de equivalencias y una skill de ' +
-              'migración reutilizable, unificando componentes que antes mezclaban librerías dispares o CSS a mano.',
-            'Rediseño de la estructura del frontend hacia una organización modular granular (25 módulos), acercando ' +
-              'hooks, tests y utilidades a la vista que los consume y reduciendo el acoplamiento con la carpeta común.',
+            'Creación desde cero de 76 de los 131 componentes de la librería interna sobre Radix UI y Base UI, con ' +
+              'APIs de compound components, tipado estricto y accesibilidad heredada de las primitivas. 31 no ' +
+              'tienen equivalente en catálogos públicos: calendario de reservas, validación de IBAN/BIC, ' +
+              'cuestionarios, mapas.',
+            'Diseño de la rejilla de datos sobre la que se apoyan las vistas de listado del panel (6.200 líneas): ' +
+              'selección múltiple, filas anidadas, reordenación por arrastre, columnas configurables, paginación e ' +
+              'internacionalización.',
+            'Componentes de interfaz conversacional para las funcionalidades de IA del producto —hilo con ' +
+              'autoscroll y anclaje, mensajes y burbujas—, con 3.500 líneas propias.',
+            'Reorganización del frontend a screaming architecture: 25 módulos que nombran el dominio en lugar de la ' +
+              'capa técnica, con hooks, modelos y tests colocados junto a la vista que los consume.',
           ],
         },
         {
           label: 'IA y Developer Experience',
           items: [
-            'Desarrollo de un servidor MCP que expone la librería de componentes a agentes de IA mediante 7 ' +
-              'herramientas de búsqueda, consulta y validación, evitando que los asistentes generen componentes ' +
-              'inexistentes. En uso por todo el equipo frontend.',
-            'Diseño del ecosistema de IA de los dos repositorios del producto: 28 skills propias —incluido el ' +
-              'meta-tooling de creación y sincronización—, instrucciones anidadas con tabla de auto-invocación y ' +
-              'scope, y scripts que despliegan skills y MCPs a cualquier agente del equipo.',
-            'Formación interna cada 1-2 meses a un equipo de 10-12 desarrolladores sobre programación agéntica, ' +
-              'workflows con IA y buenas prácticas de frontend, además del onboarding y mentoring de nuevas ' +
-              'incorporaciones.',
+            'Diseño del ecosistema de IA de los dos repositorios: 28 skills propias —incluido el meta-tooling de ' +
+              'creación y sincronización—, instrucciones anidadas con tabla de auto-invocación y scope, y scripts ' +
+              'que las despliegan junto a los MCPs en cualquier agente.',
+            'Metodología agéntica avanzada sobre ese ecosistema: subagentes en segundo plano, paralelización ' +
+              'sobre worktrees aislados, desarrollo dirigido por especificación y sesiones de grilling para cerrar ' +
+              'requisitos antes de escribir código.',
+            'Skills que enlazan el código con las herramientas externas del equipo: gestión de incidencias en ' +
+              'Jira, generación de commits y pull requests, y diagnóstico de consultas N+1 con medición ' +
+              'comparativa publicada en la propia PR.',
+            'Servidor MCP que expone la librería a los agentes mediante 7 herramientas de búsqueda, consulta y ' +
+              'validación, de modo que el código generado parte siempre del catálogo real. En uso por todo el ' +
+              'equipo frontend.',
+            'Formación interna cada 1-2 meses a un equipo de 10-12 desarrolladores sobre programación agéntica y ' +
+              'buenas prácticas de frontend, además del onboarding de nuevas incorporaciones.',
           ],
         },
         {
           label: 'Backend',
           items: [
             'Contribución a backend en PHP, Symfony y MySQL bajo arquitectura DDD: casos de uso, controladores, ' +
-              'migración de endpoints a la nueva versión de la API y diagnóstico de problemas de rendimiento N+1.',
+              'migración de endpoints y diagnóstico de rendimiento.',
           ],
         },
       ],
@@ -84,9 +88,9 @@ export const cvEs: CvData = {
       name: 'api-zero',
       tagline: 'Open source · npm · MIT',
       description:
-        'Ecosistema de tres paquetes TypeScript para cliente HTTP tipado: motor de reintentos con backoff y jitter, ' +
-        'interceptores asíncronos, transportes intercambiables, bindings de React y contratos con Zod. Monorepo con ' +
-        'Turborepo y changesets, documentación desplegada.',
+        'Cliente HTTP tipado para TypeScript y React que elimina el archivo de API escrito a mano en cada proyecto: ' +
+        'reintentos con backoff y jitter, interceptores asíncronos para refresco de token, transportes ' +
+        'intercambiables y contratos con Zod. Se sitúa por debajo de TanStack Query, que conserva la caché.',
       links: ['api-zero.vercel.app', 'github.com/api-zero'],
     },
   ],
@@ -101,7 +105,7 @@ export const cvEs: CvData = {
     },
     {
       label: 'UI y sistemas de diseño',
-      items: ['Radix UI', 'Base UI', 'shadcn/ui', 'Storybook', 'Accesibilidad (WAI-ARIA)'],
+      items: ['Radix UI', 'Base UI', 'shadcn/ui', 'Storybook', 'Accesibilidad'],
     },
     {
       label: 'IA y tooling',

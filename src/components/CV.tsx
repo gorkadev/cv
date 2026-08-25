@@ -25,9 +25,9 @@ function SectionTitle({ children }: { children: string }) {
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-[1.4mm]">
+    <ul className="space-y-[1.15mm]">
       {items.map((item) => (
-        <li key={item} className="relative pl-[3.2mm] text-[10px] leading-[1.42] text-body">
+        <li key={item} className="relative pl-[3.2mm] text-[10px] leading-[1.35] text-body">
           <span className="absolute top-[0.45em] left-0 size-[1.05mm] rounded-full bg-subtle" aria-hidden />
           {item}
         </li>
@@ -40,7 +40,7 @@ export function CV({ data }: Props) {
   const { header, summary, sections, experience, projects, skills, education, languages } = data;
 
   return (
-    <main className="sheet mx-auto px-[14mm] py-[10mm] shadow-lg print:shadow-none">
+    <main className="sheet mx-auto px-[14mm] py-[9mm] shadow-lg print:shadow-none">
       {/* ---------------- Header ---------------- */}
       <header className="reveal" style={revealAt(0)}>
         <h1 className="text-[25px] leading-none font-semibold tracking-[-0.02em] text-ink">{header.name}</h1>
@@ -71,7 +71,7 @@ export function CV({ data }: Props) {
       </p>
 
       {/* ---------------- Experience ---------------- */}
-      <section className="reveal mt-[5mm]" style={revealAt(2)}>
+      <section className="reveal mt-[4.5mm]" style={revealAt(2)}>
         <SectionTitle>{sections.experience}</SectionTitle>
 
         {experience.map((job) => (
@@ -93,7 +93,7 @@ export function CV({ data }: Props) {
               ))}
             </div>
 
-            <div className="space-y-[3mm]">
+            <div className="space-y-[2.4mm]">
               {job.groups.map((group) => (
                 <div key={group.label ?? 'default'}>
                   {group.label && (
@@ -110,7 +110,7 @@ export function CV({ data }: Props) {
       </section>
 
       {/* ---------------- Projects ---------------- */}
-      <section className="reveal mt-[5mm]" style={revealAt(3)}>
+      <section className="reveal mt-[4.5mm]" style={revealAt(3)}>
         <SectionTitle>{sections.projects}</SectionTitle>
         {projects.map((project) => (
           <article key={project.name}>
@@ -123,29 +123,29 @@ export function CV({ data }: Props) {
               </h3>
               <span className="shrink-0 text-[9.2px] text-subtle">{project.links.join(' · ')}</span>
             </div>
-            <p className="mt-[1.4mm] text-[10px] leading-[1.42] text-body">{project.description}</p>
+            <p className="mt-[1.4mm] text-[10px] leading-[1.35] text-body">{project.description}</p>
           </article>
         ))}
       </section>
 
       {/* ---------------- Skills ---------------- */}
-      <section className="reveal mt-[5mm]" style={revealAt(4)}>
+      <section className="reveal mt-[4.5mm]" style={revealAt(4)}>
         <SectionTitle>{sections.skills}</SectionTitle>
-        <dl className="grid grid-cols-2 gap-x-[7mm] gap-y-[2.4mm] rounded-xl bg-neutral-50 px-[4mm] py-[2.5mm]">
+        <dl className="grid grid-cols-2 gap-x-[7mm] gap-y-[2mm] rounded-xl bg-neutral-50 px-[4mm] py-[2mm]">
           {skills.map((group) => (
             <div key={group.label}>
               <dt className="text-[8.8px] font-semibold tracking-[0.08em] text-ink uppercase">{group.label}</dt>
-              <dd className="mt-[0.6mm] text-[9.8px] leading-[1.38] text-body">{group.items.join(' · ')}</dd>
+              <dd className="mt-[0.6mm] text-[9.8px] leading-[1.35] text-body">{group.items.join(' · ')}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* ---------------- Education + Languages ---------------- */}
-      <div className="reveal mt-[5mm] grid grid-cols-[1.75fr_1fr] gap-x-[8mm]" style={revealAt(5)}>
+      <div className="reveal mt-[4.5mm] grid grid-cols-[1.75fr_1fr] gap-x-[8mm]" style={revealAt(5)}>
         <section>
           <SectionTitle>{sections.education}</SectionTitle>
-          <div className="space-y-[2.2mm]">
+          <div className="space-y-[1.8mm]">
             {education.map((item) => (
               <div key={item.degree}>
                 <p className="text-[10px] leading-[1.35] font-medium text-ink">{item.degree}</p>
@@ -159,7 +159,7 @@ export function CV({ data }: Props) {
 
         <section>
           <SectionTitle>{sections.languages}</SectionTitle>
-          <div className="space-y-[2.2mm]">
+          <div className="space-y-[1.8mm]">
             {languages.map((lang) => (
               <div key={lang.name}>
                 <p className="text-[10px] font-medium text-ink">{lang.name}</p>
