@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.32.1",
   "description": "Gorka Erdozain's CV. Data-driven, single-page A4, ATS-friendly.",
   "scripts": {
     "dev": "vite",
