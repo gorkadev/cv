@@ -1,61 +1,64 @@
 # CV — Gorka Erdozáin Carrascal
 
-CV de una página en A4, dirigido por datos y pensado para pasar filtros ATS:
-una sola columna, sin imágenes, sin tablas de maquetación y con todo el
-contenido como texto seleccionable en el PDF.
+A single-page A4 résumé, data-driven and built to survive ATS parsing: one
+column, no images, no layout tables, and every word selectable text in the
+exported PDF.
 
-## Uso
+The résumé content is written in Spanish; the project around it is not.
+
+## Usage
 
 ```bash
 pnpm install
-pnpm dev          # edición en caliente en http://localhost:5173
-pnpm pdf          # genera out/CV_Gorka_Erdozain.pdf
-pnpm check:print  # verifica que nada quede invisible al imprimir
+pnpm dev          # live editing at http://localhost:5173
+pnpm pdf          # writes out/CV_Gorka_Erdozain.pdf
+pnpm check:print  # asserts nothing is invisible when printed
 ```
 
-`pnpm pdf` falla con código 1 si el contenido se desborda de una página, así que
-sirve tal cual en un hook o en CI.
+`pnpm pdf` exits with code 1 when the content overflows a single page, so it
+works as-is in a git hook or in CI.
 
-## Estructura
+## Layout
 
-| Ruta | Qué es |
-|------|--------|
-| `src/data/cv.es.ts` | **El contenido.** Es el único archivo que se toca para actualizar el CV |
-| `src/types.ts` | Forma de los datos, compartida por todos los idiomas |
-| `src/components/CV.tsx` | La plantilla. Escala tipográfica y espaciado en milímetros |
-| `src/styles.css` | Paleta monocroma y reglas de impresión A4 |
-| `scripts/pdf.mjs` | Renderiza con Chrome headless y mide si cabe en una página |
-| `scripts/print-check.mjs` | Comprueba que ninguna animación deje contenido oculto en el PDF |
-| `scripts/with-preview.mjs` | Levanta el servidor de preview alrededor de los dos anteriores |
+| Path | What it is |
+|------|------------|
+| `src/data/cv.es.ts` | **The content.** The only file you touch to update the résumé |
+| `src/types.ts` | Shape of the data, shared across languages |
+| `src/components/CV.tsx` | The template. Type scale and spacing in millimetres |
+| `src/styles.css` | Monochrome palette and A4 print rules |
+| `scripts/pdf.mjs` | Renders through headless Chrome and measures the page fit |
+| `scripts/print-check.mjs` | Asserts no animation leaves content hidden in the PDF |
+| `scripts/with-preview.mjs` | Wraps the two above in a preview server |
 
-Para una versión en inglés: crear `src/data/cv.en.ts` con el mismo tipo `CvData`
-y cambiar el import en `src/main.tsx`. La plantilla no se duplica.
+For an English résumé, add `src/data/cv.en.ts` using the same `CvData` type and
+switch the import in `src/main.tsx`. The template is not duplicated.
 
-## Navegador para el PDF
+## Motion
 
-El script usa el Chrome instalado en el sistema (`channel: 'chrome'`). Si hace
-falta apuntar a otro binario:
+The résumé is viewed on screen and printed to PDF from the same component, so
+every motion rule lives inside `@media screen`. Print never sees an animation,
+and never sees an opacity below 1.
+
+Blocks enter on load, 50 ms apart: 260 ms, `translateY(6px)` and `opacity`, on
+`cubic-bezier(0.23, 1, 0.32, 1)`. There is deliberately no scroll-triggered
+reveal — whoever opens a résumé should see all of it immediately. Under
+`prefers-reduced-motion` only the fade survives.
+
+`pnpm check:print` exists because a motion rule that escapes its `@media screen`
+wrapper would produce a blank PDF that still passes a text-extraction check.
+
+## Browser
+
+The scripts drive the Chrome already installed on the machine
+(`channel: 'chrome'`), because Puppeteer's bundled Chromium download is
+unreliable on some networks. To point at a different binary:
 
 ```bash
-PUPPETEER_EXECUTABLE_PATH="/ruta/al/navegador" pnpm pdf
+PUPPETEER_EXECUTABLE_PATH="/path/to/browser" pnpm pdf
 ```
 
-## Animación
+## Content rules
 
-El CV se ve en pantalla y se imprime desde el mismo componente. Todas las reglas
-de movimiento viven dentro de `@media screen`, de forma que la impresión nunca ve
-una animación ni una opacidad menor que 1.
-
-Es una entrada por bloques al cargar, con 50 ms de desfase entre ellos: 260 ms,
-`translateY(6px)` y `opacity`, con curva `cubic-bezier(0.23, 1, 0.32, 1)`. No hay
-revelado por scroll a propósito — quien lee un CV debe verlo entero desde el
-primer instante. Con `prefers-reduced-motion` queda solo el fundido.
-
-`pnpm check:print` existe para que una regla de movimiento que se escape de su
-`@media screen` no llegue a producir un PDF en blanco.
-
-## Reglas de contenido
-
-- Cada dato del CV debe ser trazable a evidencia real. Nada aspiracional.
-- Las tecnologías solo se listan si hay trabajo hecho con ellas.
-- Las métricas de escala del producto se redactan como contexto, no como logro propio.
+- Every claim must be traceable to real evidence. Nothing aspirational.
+- A technology is listed only when there is work behind it.
+- Product scale figures are phrased as context, never as personal achievement.

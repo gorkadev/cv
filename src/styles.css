@@ -108,9 +108,9 @@
 @media screen {
   .sheet {
     border-radius: 14px;
-    /* Aire alrededor de la hoja: en pantalla es un documento sobre una mesa,
-     * no una pagina pegada al borde de la ventana. Print no ve esta regla, asi
-     * que el PDF sigue empezando en el borde del A4. */
+    /* Breathing room around the sheet: on screen this is a document on a desk,
+     * not a page glued to the edge of the window. Print never sees this rule,
+     * so the PDF still starts at the edge of the A4. */
     margin-block: 32px;
   }
 }

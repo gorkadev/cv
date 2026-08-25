@@ -38,9 +38,9 @@ const height = await page.evaluate(() => {
 await browser.close();
 
 console.log(`\nPDF -> ${OUT}`);
-console.log(`Alto del contenido: ${height}px (A4 = ${A4_PX}px)`);
+console.log(`Content height: ${height}px (A4 = ${A4_PX}px)`);
 if (height > A4_PX) {
-  console.error(`FALLO: se desborda ${height - A4_PX}px. Recorta contenido o aprieta el ritmo vertical.`);
+  console.error(`FAIL: overflows by ${height - A4_PX}px. Cut content or tighten the vertical rhythm.`);
   process.exit(1);
 }
-console.log(`Cabe en una pagina. Margen libre: ${A4_PX - height}px`);
+console.log(`Fits on one page. Headroom: ${A4_PX - height}px`);

@@ -11,7 +11,7 @@ import { PREVIEW_URL } from './browser.mjs';
 
 const target = process.argv[2];
 if (!target) {
-  console.error('Uso: node scripts/with-preview.mjs <script>');
+  console.error('Usage: node scripts/with-preview.mjs <script>');
   process.exit(1);
 }
 
@@ -28,7 +28,7 @@ async function startServer() {
   }
 
   server.kill();
-  throw new Error('vite preview no arranco en el puerto 4173');
+  throw new Error('vite preview did not come up on port 4173');
 }
 
 const server = await startServer();

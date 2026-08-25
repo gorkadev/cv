@@ -25,10 +25,10 @@ await page.screenshot({ path: 'out/print-preview.png', fullPage: true });
 await browser.close();
 
 const hidden = opacities.filter((o) => Number(o) !== 1);
-console.log(`Bloques animados: ${opacities.length}, ocultos al imprimir: ${hidden.length}`);
-console.log('Captura de como se imprime -> out/print-preview.png');
+console.log(`Animated blocks: ${opacities.length}, hidden when printed: ${hidden.length}`);
+console.log('Print-media snapshot -> out/print-preview.png');
 
 if (hidden.length > 0) {
-  console.error('FALLO: hay bloques con opacidad < 1 al imprimir. Revisa las reglas @media screen.');
+  console.error('FAIL: blocks print at opacity < 1. Check the @media screen guards.');
   process.exit(1);
 }

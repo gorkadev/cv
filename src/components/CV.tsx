@@ -121,7 +121,16 @@ export function CV({ data }: Props) {
                   {project.tagline}
                 </span>
               </h3>
-              <span className="shrink-0 text-[9.2px] text-subtle">{project.links.join(' · ')}</span>
+              <span className="shrink-0 text-[9.2px] text-subtle">
+                {project.links.map((link, i) => (
+                  <span key={link.label}>
+                    {i > 0 && <span className="mx-[1.6mm] text-neutral-300">·</span>}
+                    <a href={link.href} className="link text-subtle no-underline">
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </span>
             </div>
             <p className="mt-[1.4mm] text-[10px] leading-[1.35] text-body">{project.description}</p>
           </article>

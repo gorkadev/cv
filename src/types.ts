@@ -32,7 +32,7 @@ export interface Project {
   name: string;
   tagline: string;
   description: string;
-  links: string[];
+  links: ContactLink[];
 }
 
 export interface SkillGroup {

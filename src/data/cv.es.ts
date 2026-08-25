@@ -91,13 +91,16 @@ export const cvEs: CvData = {
         'Cliente HTTP tipado para TypeScript y React que elimina el archivo de API escrito a mano en cada proyecto: ' +
         'reintentos con backoff y jitter, interceptores asíncronos para refresco de token, transportes ' +
         'intercambiables y contratos con Zod. Se sitúa por debajo de TanStack Query, que conserva la caché.',
-      links: ['api-zero.vercel.app', 'github.com/api-zero'],
+      links: [
+        { label: 'npmjs.com/org/api-zero', href: 'https://www.npmjs.com/org/api-zero' },
+        { label: 'github.com/api-zero', href: 'https://github.com/api-zero' },
+      ],
     },
   ],
 
-  // 26 tecnologias. Por encima de ~25 el listado diluye en lugar de posicionar,
-  // asi que solo entra lo que se sostiene con trabajo hecho. Fuera lo implicito
-  // (Git, HTML, JavaScript) y lo que no es una tecnologia (code review).
+  // 26 technologies. Past ~25 the list dilutes instead of positioning, so only
+  // what is backed by real work gets in. Out went the implicit (Git, HTML,
+  // JavaScript) and what is not a technology at all (code review).
   skills: [
     {
       label: 'Frontend',
