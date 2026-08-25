@@ -1,5 +1,7 @@
 # CV — Gorka Erdozáin Carrascal
 
+**Live at [gorkadev.com/cv](https://gorkadev.com/cv)**
+
 A single-page A4 résumé, data-driven and built to survive ATS parsing: one
 column, no images, no layout tables, and every word selectable text in the
 exported PDF.
@@ -19,9 +21,25 @@ pnpm check:print  # asserts nothing is invisible when printed
 `pnpm pdf` exits with code 1 when the content overflows a single page, so it
 works as-is in a git hook or in CI.
 
-The phone number is the only contact detail kept out of the repository, since
-it is the only one that is not already public elsewhere. It is read from
-`VITE_CV_PHONE`; without a `.env.local` the résumé renders a placeholder.
+The phone number is the only contact detail kept out of the repository, since it
+is the only one that is not already public elsewhere. It is read from
+`VITE_CV_PHONE`, and **the line is omitted entirely when that variable is unset**
+— which is the case in CI, so the page published at `/cv` carries no phone
+number. The PDF you build locally and send to a person does.
+
+## Deploying
+
+Pushing to `main` builds and deploys through GitHub Actions. To deploy by hand:
+
+```bash
+pnpm cf:deploy
+```
+
+The site is served by its own Cloudflare Worker on the route
+`gorkadev.com/cv*`, separate from the Worker that owns the apex. That is why
+Vite is configured with `base: '/cv/'` and builds into `dist/cv`: assets
+requested from `/assets/…` would fall outside the route and be answered by the
+landing page instead.
 
 ## Layout
 
