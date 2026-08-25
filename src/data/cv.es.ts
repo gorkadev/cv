@@ -91,14 +91,17 @@ export const cvEs: CvData = {
     },
   ],
 
+  // 26 tecnologias. Por encima de ~25 el listado diluye en lugar de posicionar,
+  // asi que solo entra lo que se sostiene con trabajo hecho. Fuera lo implicito
+  // (Git, HTML, JavaScript) y lo que no es una tecnologia (code review).
   skills: [
     {
       label: 'Frontend',
-      items: ['React', 'TypeScript', 'JavaScript', 'SCSS', 'Tailwind CSS', 'Next.js', 'HTML'],
+      items: ['React', 'TypeScript', 'SCSS', 'Tailwind CSS', 'Next.js'],
     },
     {
       label: 'UI y sistemas de diseño',
-      items: ['Radix UI', 'Base UI', 'shadcn/ui', 'Storybook', 'Figma', 'Accesibilidad (WAI-ARIA)'],
+      items: ['Radix UI', 'Base UI', 'shadcn/ui', 'Storybook', 'Accesibilidad (WAI-ARIA)'],
     },
     {
       label: 'IA y tooling',
@@ -106,15 +109,15 @@ export const cvEs: CvData = {
     },
     {
       label: 'Calidad',
-      items: ['Vitest', 'Jest', 'Testing Library', 'Cypress', 'Code review'],
+      items: ['Vitest', 'Jest', 'Cypress'],
     },
     {
       label: 'Backend y datos',
-      items: ['PHP', 'Symfony', 'MySQL', 'REST APIs', 'DDD', 'Node.js'],
+      items: ['PHP', 'Symfony', 'MySQL', 'DDD', 'Node.js'],
     },
     {
       label: 'Herramientas',
-      items: ['Vite', 'Git', 'Docker', 'pnpm', 'Turborepo', 'Jira'],
+      items: ['Vite', 'Docker', 'Turborepo'],
     },
   ],
 

@@ -9,10 +9,14 @@
     "build": "vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
-    "pdf": "pnpm build && node scripts/pdf.mjs"
+    "pdf": "pnpm build && node scripts/with-preview.mjs scripts/pdf.mjs",
+    "check:print": "pnpm build && node scripts/with-preview.mjs scripts/print-check.mjs"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "puppeteer"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "puppeteer"
+    ]
   },
   "dependencies": {
     "react": "^19.2.0",

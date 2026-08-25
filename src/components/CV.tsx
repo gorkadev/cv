@@ -4,6 +4,17 @@ interface Props {
   data: CvData;
 }
 
+/**
+ * Blocks enter in reading order on load. The delay is per block, not per line:
+ * the page is read once, so the motion introduces the structure and then gets
+ * out of the way. Printing ignores all of it (see styles.css).
+ */
+const STAGGER_MS = 50;
+
+function revealAt(index: number) {
+  return { '--reveal-delay': `${index * STAGGER_MS}ms` } as React.CSSProperties;
+}
+
 function SectionTitle({ children }: { children: string }) {
   return (
     <h2 className="mb-[3mm] border-b border-rule pb-[1.2mm] text-[9.5px] font-semibold tracking-[0.14em] text-ink uppercase">
@@ -29,9 +40,9 @@ export function CV({ data }: Props) {
   const { header, summary, sections, experience, projects, skills, education, languages } = data;
 
   return (
-    <main className="sheet mx-auto px-[14mm] py-[11mm] shadow-lg print:shadow-none">
+    <main className="sheet mx-auto px-[14mm] py-[10mm] shadow-lg print:shadow-none">
       {/* ---------------- Header ---------------- */}
-      <header>
+      <header className="reveal" style={revealAt(0)}>
         <h1 className="text-[25px] leading-none font-semibold tracking-[-0.02em] text-ink">{header.name}</h1>
         <p className="mt-[2mm] text-[10.5px] font-medium text-body">{header.title}</p>
         <p className="mt-[2mm] text-[9.2px] text-subtle">
@@ -40,7 +51,7 @@ export function CV({ data }: Props) {
             <span key={c.label}>
               <span className="mx-[1.6mm] text-neutral-300">·</span>
               {c.href ? (
-                <a href={c.href} className="text-subtle no-underline">
+                <a href={c.href} className="link text-subtle no-underline">
                   {c.label}
                 </a>
               ) : (
@@ -52,10 +63,15 @@ export function CV({ data }: Props) {
       </header>
 
       {/* ---------------- Summary ---------------- */}
-      <p className="mt-[4mm] border-t border-rule pt-[4mm] text-[10px] leading-[1.5] text-body">{summary}</p>
+      <p
+        className="reveal mt-[4mm] border-t border-rule pt-[4mm] text-[10px] leading-[1.5] text-body"
+        style={revealAt(1)}
+      >
+        {summary}
+      </p>
 
       {/* ---------------- Experience ---------------- */}
-      <section className="mt-[5.5mm]">
+      <section className="reveal mt-[5mm]" style={revealAt(2)}>
         <SectionTitle>{sections.experience}</SectionTitle>
 
         {experience.map((job) => (
@@ -94,14 +110,16 @@ export function CV({ data }: Props) {
       </section>
 
       {/* ---------------- Projects ---------------- */}
-      <section className="mt-[5.5mm]">
+      <section className="reveal mt-[5mm]" style={revealAt(3)}>
         <SectionTitle>{sections.projects}</SectionTitle>
         {projects.map((project) => (
           <article key={project.name}>
             <div className="flex items-baseline justify-between gap-[4mm]">
-              <h3 className="text-[11px] font-semibold text-ink">
+              <h3 className="flex items-baseline gap-[2mm] text-[11px] font-semibold text-ink">
                 {project.name}
-                <span className="ml-[2mm] text-[9.2px] font-normal text-subtle">{project.tagline}</span>
+                <span className="rounded-full bg-neutral-100 px-[2mm] py-[0.5mm] text-[8.2px] font-medium tracking-[0.04em] text-subtle">
+                  {project.tagline}
+                </span>
               </h3>
               <span className="shrink-0 text-[9.2px] text-subtle">{project.links.join(' · ')}</span>
             </div>
@@ -111,9 +129,9 @@ export function CV({ data }: Props) {
       </section>
 
       {/* ---------------- Skills ---------------- */}
-      <section className="mt-[5.5mm]">
+      <section className="reveal mt-[5mm]" style={revealAt(4)}>
         <SectionTitle>{sections.skills}</SectionTitle>
-        <dl className="grid grid-cols-2 gap-x-[8mm] gap-y-[2.2mm]">
+        <dl className="grid grid-cols-2 gap-x-[7mm] gap-y-[2.4mm] rounded-xl bg-neutral-50 px-[4mm] py-[2.5mm]">
           {skills.map((group) => (
             <div key={group.label}>
               <dt className="text-[8.8px] font-semibold tracking-[0.08em] text-ink uppercase">{group.label}</dt>
@@ -124,7 +142,7 @@ export function CV({ data }: Props) {
       </section>
 
       {/* ---------------- Education + Languages ---------------- */}
-      <div className="mt-[5.5mm] grid grid-cols-[1.75fr_1fr] gap-x-[8mm]">
+      <div className="reveal mt-[5mm] grid grid-cols-[1.75fr_1fr] gap-x-[8mm]" style={revealAt(5)}>
         <section>
           <SectionTitle>{sections.education}</SectionTitle>
           <div className="space-y-[2.2mm]">

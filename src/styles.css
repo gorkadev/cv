@@ -56,3 +56,68 @@
     page-break-inside: avoid;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Motion — screen only.
+ *
+ * This same component is printed to an A4 PDF, so every rule below is scoped to
+ * `@media screen`. Print never sees an animation, never sees an opacity of 0,
+ * and never sees a rounded page corner.
+ *
+ * Entrance only, on load. No scroll-triggered reveals: a recruiter must be able
+ * to read the whole CV the instant it renders, and hiding content until it is
+ * scrolled into view trades legibility for decoration.
+ * ------------------------------------------------------------------------- */
+
+@keyframes cv-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cv-reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    /* Strong ease-out: entrances should front-load their movement. */
+    animation: cv-reveal 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* Reduced motion means gentler, not absent: keep the fade, drop the movement. */
+@media screen and (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: cv-reveal-fade 200ms ease both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+@media screen {
+  .sheet {
+    border-radius: 14px;
+  }
+}
+
+/* Touch devices fire a phantom hover on tap, so gate it to real pointers. */
+@media (hover: hover) and (pointer: fine) {
+  .link {
+    transition: color 150ms ease;
+  }
+
+  .link:hover {
+    color: var(--color-ink);
+  }
+}
