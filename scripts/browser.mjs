@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer';
 
-export const PREVIEW_URL = 'http://localhost:4173';
+export const PREVIEW_URL = 'http://localhost:4173/cv/';
 
 /**
  * Prefer a browser already installed on the machine. Puppeteer's bundled

@@ -6,11 +6,12 @@
   "description": "Gorka Erdozain's CV. Data-driven, single-page A4, ATS-friendly.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "rm -rf dist && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "pdf": "pnpm build && node scripts/with-preview.mjs scripts/pdf.mjs",
-    "check:print": "pnpm build && node scripts/with-preview.mjs scripts/print-check.mjs"
+    "check:print": "pnpm build && node scripts/with-preview.mjs scripts/print-check.mjs",
+    "cf:deploy": "pnpm build && wrangler deploy"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -30,6 +31,7 @@
     "puppeteer": "^24.24.0",
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.3",
-    "vite": "^7.1.9"
+    "vite": "^7.1.9",
+    "wrangler": "^4.42.0"
   }
 }
