@@ -10,6 +10,7 @@ The résumé content is written in Spanish; the project around it is not.
 
 ```bash
 pnpm install
+cp .env.example .env.local   # then set your real phone number
 pnpm dev          # live editing at http://localhost:5173
 pnpm pdf          # writes out/CV_Gorka_Erdozain.pdf
 pnpm check:print  # asserts nothing is invisible when printed
@@ -17,6 +18,10 @@ pnpm check:print  # asserts nothing is invisible when printed
 
 `pnpm pdf` exits with code 1 when the content overflows a single page, so it
 works as-is in a git hook or in CI.
+
+The phone number is the only contact detail kept out of the repository, since
+it is the only one that is not already public elsewhere. It is read from
+`VITE_CV_PHONE`; without a `.env.local` the résumé renders a placeholder.
 
 ## Layout
 
