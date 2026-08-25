@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/*
+ * Monochrome palette, shadcn "neutral" scale.
+ * Everything is greyscale on purpose: it survives black-and-white printing
+ * and keeps ATS parsers focused on text rather than decoration.
+ */
+@theme {
+  --color-ink: #0a0a0a; /* neutral-950 — headings */
+  --color-body: #262626; /* neutral-800 — body copy */
+  --color-subtle: #737373; /* neutral-500 — metadata */
+  --color-rule: #e5e5e5; /* neutral-200 — separators */
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: #f5f5f5;
+    color: var(--color-body);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* A4 at 96dpi is 794 x 1123 px. The sheet is fixed so what you see on screen
+ * is exactly what Puppeteer prints. */
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .sheet {
+    box-shadow: none;
+    margin: 0;
+  }
+
+  /* Never let a bullet or a section header be orphaned across pages. */
+  li,
+  h2,
+  h3 {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
