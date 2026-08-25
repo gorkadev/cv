@@ -12,6 +12,16 @@ import type { CvData } from '../types';
 const PHONE = import.meta.env.VITE_CV_PHONE;
 
 export const cvEs: CvData = {
+  locale: 'es-ES',
+  documentTitle: 'Gorka Erdozáin Carrascal — CV',
+
+  ui: {
+    download: 'Descargar PDF',
+    downloadHint: 'Abre el diálogo de impresión: guárdalo como PDF',
+    theme: 'Cambiar tema',
+    language: 'Idioma',
+  },
+
   header: {
     name: 'Gorka Erdozáin Carrascal',
     title: 'Desarrollador Frontend · React · TypeScript · Tooling de IA',

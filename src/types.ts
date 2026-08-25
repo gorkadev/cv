@@ -51,7 +51,19 @@ export interface Language {
   level: string;
 }
 
+/** Chrome for the page around the résumé. Never printed. */
+export interface Ui {
+  download: string;
+  downloadHint: string;
+  theme: string;
+  language: string;
+}
+
 export interface CvData {
+  /** BCP 47 tag, used for `<html lang>` and for hyphenation. */
+  locale: string;
+  documentTitle: string;
+  ui: Ui;
   header: Header;
   summary: string;
   sections: {
@@ -67,3 +79,5 @@ export interface CvData {
   education: Education[];
   languages: Language[];
 }
+
+export type LocaleKey = 'es' | 'en';

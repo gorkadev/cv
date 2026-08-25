@@ -7,39 +7,164 @@
   navigation: auto;
 }
 
+/* ---------------------------------------------------------------------------
+ * Tokens
+ *
+ * Colours and sizes live here rather than in the component, because the same
+ * markup has to work as an A4 sheet, as a phone-sized document, in two themes
+ * and as a print job. Only the numbers change between those; the layout never
+ * does.
+ *
+ * `@theme inline` keeps the Tailwind utilities (`text-ink`, `border-rule`, …)
+ * pointing at the variables rather than at their resolved values, which is what
+ * lets `.dark` swap the whole palette underneath them.
+ * ------------------------------------------------------------------------- */
 
-/*
- * Monochrome palette, shadcn "neutral" scale.
- * Everything is greyscale on purpose: it survives black-and-white printing
- * and keeps ATS parsers focused on text rather than decoration.
- */
-@theme {
-  --color-ink: #0a0a0a; /* neutral-950 — headings */
-  --color-body: #262626; /* neutral-800 — body copy */
-  --color-subtle: #737373; /* neutral-500 — metadata */
-  --color-rule: #e5e5e5; /* neutral-200 — separators */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-subtle: var(--subtle);
+  --color-rule: var(--rule);
+  --color-divider: var(--divider);
+  --color-panel: var(--panel);
+  --color-sheet: var(--sheet-bg);
+}
+
+:root {
+  /* Monochrome on purpose: it survives black-and-white printing and keeps ATS
+   * parsers focused on text rather than decoration. */
+  --page: #f5f5f5;
+  --sheet-bg: #ffffff;
+  --ink: #0a0a0a; /* headings */
+  --body: #262626; /* body copy */
+  --subtle: #737373; /* metadata */
+  --rule: #e5e5e5; /* separators */
+  --divider: #d4d4d4; /* inline dots, need more contrast than rules */
+  --panel: #fafafa; /* the skills block */
+
+  /* Type — tuned so a full page of content lands just under A4. */
+  --fs-name: 25px;
+  --fs-title: 10.5px;
+  --fs-meta: 9.2px;
+  --fs-body: 10px;
+  --fs-section: 9.5px;
+  --fs-group: 9px;
+  --fs-company: 11.5px;
+  --fs-project: 11px;
+  --fs-tag: 8.2px;
+  --fs-skill-label: 8.8px;
+  --fs-skill: 9.8px;
+  --lh-body: 1.35;
+
+  /* Rhythm. */
+  --sp-page-x: 14mm;
+  --sp-page-y: 9mm;
+  --sp-section: 4.5mm;
+  --sp-group: 2.4mm;
+  --sp-bullet: 1.15mm;
+  --sp-col-gap: 8mm;
+}
+
+.dark {
+  --page: #0a0a0a;
+  --sheet-bg: #171717;
+  --ink: #fafafa;
+  --body: #d4d4d4;
+  --subtle: #8f8f8f;
+  --rule: #303030;
+  --divider: #454545;
+  --panel: #1f1f1f;
 }
 
 @layer base {
   html {
-    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: #f5f5f5;
-    color: var(--color-body);
+    background: var(--page);
+    color: var(--body);
     font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* A4 at 96dpi is 794 x 1123 px. The sheet is fixed so what you see on screen
- * is exactly what Puppeteer prints. */
+/* A4 at 96dpi is 794 x 1123 px. Fixed on screen so what you see is what prints. */
 .sheet {
   width: 210mm;
   min-height: 297mm;
-  background: #fff;
+  background: var(--sheet-bg);
 }
+
+/* ---------------------------------------------------------------------------
+ * Phone
+ *
+ * An A4 sheet on a 390px screen scales to roughly half size, which turns 10px
+ * body copy into 5px. Scaling is therefore not an option: below this width the
+ * sheet stops being a sheet and becomes an ordinary responsive document. The
+ * print rules further down restore A4 geometry regardless of screen width, so
+ * the PDF is unaffected.
+ * ------------------------------------------------------------------------- */
+
+@media screen and (max-width: 860px) {
+  :root {
+    --fs-name: 28px;
+    --fs-title: 14px;
+    --fs-meta: 12.5px;
+    --fs-body: 14.5px;
+    --fs-section: 12.5px;
+    --fs-group: 12px;
+    --fs-company: 16.5px;
+    --fs-project: 15.5px;
+    --fs-tag: 11px;
+    --fs-skill-label: 12px;
+    --fs-skill: 13.5px;
+    --lh-body: 1.5;
+
+    --sp-page-x: 5mm;
+    --sp-page-y: 6mm;
+    --sp-section: 7mm;
+    --sp-group: 4.5mm;
+    --sp-bullet: 2.4mm;
+    --sp-col-gap: 5mm;
+  }
+
+  .sheet {
+    width: 100%;
+    min-height: 0;
+    margin-block: 0;
+    border-radius: 0;
+  }
+
+  /* Two columns at phone width would leave four words per line. */
+  .responsive-cols {
+    grid-template-columns: 1fr;
+  }
+
+  /* On A4 the project name and its links share a line. On a phone they cannot,
+   * and forcing them to would shrink the links to nothing. */
+  .project-head {
+    flex-wrap: wrap;
+  }
+
+  .project-head > span {
+    flex-shrink: 1;
+  }
+
+  /* Company, its one-line context and the city do not fit across a phone. */
+  .company-head {
+    flex-wrap: wrap;
+    row-gap: 1mm;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Print
+ *
+ * Always A4, always the light palette, whatever the screen was doing. A résumé
+ * printed in dark mode wastes a cartridge and reads worse.
+ * ------------------------------------------------------------------------- */
 
 @page {
   size: A4;
@@ -47,16 +172,56 @@
 }
 
 @media print {
-  body {
-    background: #fff;
+  :root,
+  .dark {
+    --page: #ffffff;
+    --sheet-bg: #ffffff;
+    --ink: #0a0a0a;
+    --body: #262626;
+    --subtle: #737373;
+    --rule: #e5e5e5;
+    --divider: #d4d4d4;
+    --panel: #fafafa;
+
+    --fs-name: 25px;
+    --fs-title: 10.5px;
+    --fs-meta: 9.2px;
+    --fs-body: 10px;
+    --fs-section: 9.5px;
+    --fs-group: 9px;
+    --fs-company: 11.5px;
+    --fs-project: 11px;
+    --fs-tag: 8.2px;
+    --fs-skill-label: 8.8px;
+    --fs-skill: 9.8px;
+    --lh-body: 1.35;
+
+    --sp-page-x: 14mm;
+    --sp-page-y: 9mm;
+    --sp-section: 4.5mm;
+    --sp-group: 2.4mm;
+    --sp-bullet: 1.15mm;
+    --sp-col-gap: 8mm;
   }
 
   .sheet {
+    width: 210mm;
+    min-height: 297mm;
     box-shadow: none;
+    border-radius: 0;
     margin: 0;
   }
 
-  /* Never let a bullet or a section header be orphaned across pages. */
+  /* No grid override here on purpose: the phone rules are scoped to `screen`,
+   * so print never sees them and the component's own column classes apply. An
+   * override would have to guess a single template for two different grids. */
+
+  /* The page chrome is not part of the document. */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Never orphan a bullet or a section header across pages. */
   li,
   h2,
   h3 {
@@ -68,13 +233,10 @@
 /* ---------------------------------------------------------------------------
  * Motion — screen only.
  *
- * This same component is printed to an A4 PDF, so every rule below is scoped to
- * `@media screen`. Print never sees an animation, never sees an opacity of 0,
- * and never sees a rounded page corner.
- *
- * Entrance only, on load. No scroll-triggered reveals: a recruiter must be able
- * to read the whole CV the instant it renders, and hiding content until it is
- * scrolled into view trades legibility for decoration.
+ * Every rule is scoped to `@media screen`, so printing never sees an animation
+ * and never sees an opacity below 1. Entrance only, on load: no scroll-triggered
+ * reveals, because a recruiter must be able to read the whole CV the instant it
+ * renders.
  * ------------------------------------------------------------------------- */
 
 @keyframes cv-reveal {
@@ -117,19 +279,22 @@
   .sheet {
     border-radius: 14px;
     /* Breathing room around the sheet: on screen this is a document on a desk,
-     * not a page glued to the edge of the window. Print never sees this rule,
-     * so the PDF still starts at the edge of the A4. */
-    margin-block: 32px;
+     * not a page glued to the edge of the window. */
+    margin-block: 20px;
   }
 }
 
 /* Touch devices fire a phantom hover on tap, so gate it to real pointers. */
 @media (hover: hover) and (pointer: fine) {
-  .link {
-    transition: color 150ms ease;
+  .link,
+  .control {
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
   }
 
   .link:hover {
-    color: var(--color-ink);
+    color: var(--ink);
   }
 }
