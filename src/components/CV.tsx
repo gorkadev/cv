@@ -122,31 +122,35 @@ export function CV({ data }: Props) {
       {/* ---------------- Projects ---------------- */}
       <section className="reveal mt-(--sp-section)" style={revealAt(3)}>
         <SectionTitle>{sections.projects}</SectionTitle>
-        {projects.map((project) => (
-          <article key={project.name}>
-            <div className="project-head flex items-baseline justify-between gap-x-[4mm] gap-y-[1mm]">
-              <h3 className="flex items-baseline gap-[2mm] text-(length:--fs-project) font-semibold text-ink">
-                {project.name}
-                <span className="rounded-full bg-panel px-[2mm] py-[0.5mm] text-(length:--fs-tag) font-medium tracking-[0.04em] text-subtle">
-                  {project.tagline}
-                </span>
-              </h3>
-              <span className="shrink-0 text-(length:--fs-meta) text-subtle">
-                {project.links.map((link, i) => (
-                  <span key={link.label}>
-                    {i > 0 && <span className="mx-[1.6mm] text-divider">·</span>}
-                    <a href={link.href} className="link text-subtle no-underline">
-                      {link.label}
-                    </a>
+        <div className="space-y-(--sp-group)">
+          {projects.map((project) => (
+            <article key={project.name}>
+              <div className="project-head flex items-baseline justify-between gap-x-[4mm] gap-y-[1mm]">
+                <h3 className="flex items-baseline gap-[2mm] text-(length:--fs-project) font-semibold text-ink">
+                  {project.name}
+                  <span className="rounded-full bg-panel px-[2mm] py-[0.5mm] text-(length:--fs-tag) font-medium tracking-[0.04em] text-subtle">
+                    {project.tagline}
                   </span>
-                ))}
-              </span>
-            </div>
-            <p className="mt-[1.4mm] text-(length:--fs-body) leading-(--lh-body) text-body">
-              {project.description}
-            </p>
-          </article>
-        ))}
+                </h3>
+                {project.links.length > 0 && (
+                  <span className="shrink-0 text-(length:--fs-meta) text-subtle">
+                    {project.links.map((link, i) => (
+                      <span key={link.label}>
+                        {i > 0 && <span className="mx-[1.6mm] text-divider">·</span>}
+                        <a href={link.href} className="link text-subtle no-underline">
+                          {link.label}
+                        </a>
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </div>
+              <p className="mt-[1.4mm] text-(length:--fs-body) leading-(--lh-body) text-body">
+                {project.description}
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* ---------------- Skills ---------------- */}
