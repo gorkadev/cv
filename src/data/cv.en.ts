@@ -17,7 +17,7 @@ export const cvEn: CvData = {
   header: {
     name: 'Gorka Erdozáin Carrascal',
     title: 'Frontend Developer · React · TypeScript · AI Tooling',
-    location: 'Pamplona, Spain',
+    location: 'Zaragoza, Spain',
     contacts: [
       ...(PHONE ? [{ label: PHONE }] : []),
       { label: 'hi@gorkadev.com', href: 'mailto:hi@gorkadev.com' },
@@ -104,6 +104,17 @@ export const cvEn: CvData = {
         { label: 'npmjs.com/org/api-zero', href: 'https://www.npmjs.com/org/api-zero' },
         { label: 'github.com/api-zero', href: 'https://github.com/api-zero' },
       ],
+    },
+    {
+      // No public page yet: nothing in this repo or on gorkadev.com links to factory.
+      name: 'factory',
+      tagline: 'Active development · announced Dec 2026',
+      description:
+        'A software factory that turns Jira or Linear issues into pull requests with Claude Code agents ' +
+        'on your own machine. Finished PRs land in an Inbox panel showing the commit they were verified ' +
+        'on, four checks (tests, lint, typecheck, build), and the agent’s confidence and assumptions. A ' +
+        'human signs off on every merge; task-specific bots are being added.',
+      links: [],
     },
   ],
 

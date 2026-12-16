@@ -54,14 +54,16 @@
   --fs-tag: 8.2px;
   --fs-skill-label: 8.8px;
   --fs-skill: 9.8px;
-  --lh-body: 1.35;
+  --lh-body: 1.27;
 
-  /* Rhythm. */
+  /* Rhythm. Tuned again when factory joined Own projects: the Spanish page had
+   * almost no slack, and the new entry stays by compressing spacing rather than
+   * dropping existing lines. */
   --sp-page-x: 14mm;
-  --sp-page-y: 9mm;
-  --sp-section: 4.5mm;
-  --sp-group: 2.4mm;
-  --sp-bullet: 1.15mm;
+  --sp-page-y: 6.5mm;
+  --sp-section: 3.1mm;
+  --sp-group: 2mm;
+  --sp-bullet: 0.85mm;
   --sp-col-gap: 8mm;
 }
 
@@ -194,13 +196,13 @@
     --fs-tag: 8.2px;
     --fs-skill-label: 8.8px;
     --fs-skill: 9.8px;
-    --lh-body: 1.35;
+    --lh-body: 1.27;
 
     --sp-page-x: 14mm;
-    --sp-page-y: 9mm;
-    --sp-section: 4.5mm;
-    --sp-group: 2.4mm;
-    --sp-bullet: 1.15mm;
+    --sp-page-y: 6.5mm;
+    --sp-section: 3.1mm;
+    --sp-group: 2mm;
+    --sp-bullet: 0.85mm;
     --sp-col-gap: 8mm;
   }
 
